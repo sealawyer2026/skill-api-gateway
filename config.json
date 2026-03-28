@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0",
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "workers": 4
+  },
+  "providers": [
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "base_url": "https://api.openai.com/v1",
+      "env_key": "OPENAI_API_KEY",
+      "models": ["gpt-4o", "gpt-4o-mini", "gpt-3.5-turbo"]
+    },
+    {
+      "id": "moonshot",
+      "name": "Moonshot",
+      "base_url": "https://api.moonshot.cn/v1",
+      "env_key": "MOONSHOT_API_KEY",
+      "models": ["kimi-k2", "kimi-k2-5"]
+    },
+    {
+      "id": "bytedance",
+      "name": "ByteDance",
+      "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+      "env_key": "ARK_API_KEY",
+      "models": ["doubao-pro", "doubao-lite"]
+    }
+  ],
+  "routing": {
+    "strategy": "round_robin",
+    "fallback_enabled": true,
+    "timeout": 30
+  },
+  "cache": {
+    "enabled": true,
+    "ttl": 300,
+    "max_size": 1000
+  },
+  "rate_limit": {
+    "enabled": true,
+    "requests_per_minute": 60
+  }
+}
